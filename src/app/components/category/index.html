@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokedex Simples</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      background: #ffca28;
+      color: #000;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #fbc02d;
+    }
+
+    .pokemon-card {
+      margin-top: 15px;
+      padding: 15px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+    }
+
+    .pokemon-card img {
+      width: 150px;
+      height: 150px;
+    }
+
+    .types {
+      margin-top: 10px;
+    }
+
+    .type {
+      display: inline-block;
+      margin: 3px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.2);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔎 Pokédex</h1>
+    <input type="text" id="pokemonInput" placeholder="Digite o nome ou número">
+    <button onclick="getPokemon()">Buscar</button>
+
+    <div id="pokemonInfo" class="pokemon-card"></div>
+  </div>
+
+  <script>
+    async function getPokemon() {
+      const nameOrId = document.getElementById("pokemonInput").value.toLowerCase();
+      const infoDiv = document.getElementById("pokemonInfo");
+
+      if (!nameOrId) {
+        infoDiv.innerHTML = "<p>Digite um nome ou número!</p>";
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${nameOrId}`);
+        if (!res.ok) throw new Error("Pokémon não encontrado");
+
+        const data = await res.json();
+
+        // Extrai tipos
+        const types = data.types.map(t => `<span class="type">${t.type.name}</span>`).join(" ");
+
+        infoDiv.innerHTML = `
+          <h2>${data.name.toUpperCase()} (#${data.id})</h2>
+          <img src="${data.sprites.front_default}" alt="${data.name}">
+          <div class="types">Tipos: ${types}</div>
+        `;
+      } catch (error) {
+        infoDiv.innerHTML = "<p>❌ Pokémon não encontrado!</p>";
+      }
+    }
+  </script>
+</body>
+</html>
