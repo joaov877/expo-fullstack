@@ -1,4 +1,3 @@
-import { colors } from "@/app/styles/colors";
 import {
     StyleSheet
 } from "react-native";
@@ -12,7 +11,7 @@ import {
     name:{
          fontSize:16,
          fontWeight:"600",
-         color :colors.gray[400]
+         
 
     }
  })
